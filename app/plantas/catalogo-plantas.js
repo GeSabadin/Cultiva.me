@@ -242,6 +242,7 @@ function aplicarFiltrosDaUrl() {
             return;
         }
         const opcaoExiste = Array.from(select.options).some((opcao) => opcao.value === valor);
+        
         if (opcaoExiste) {
             select.value = valor;
             aplicados++;
