@@ -1,5 +1,5 @@
 import { Planta } from "../compartilhado/modelos/planta.js";
-import { lerIdsSalvos, salvarIds } from "../compartilhado/armazenamento.js";
+import { lerIdsSalvos, adicionarPlantaSalva } from "../compartilhado/armazenamento.js";
 
 const ficha = document.getElementById("ficha");
 const statusFicha = document.getElementById("status-ficha");
@@ -217,12 +217,10 @@ function criarAcoes(planta) {
 
     botaoAdicionar.addEventListener("click", () => {
         try {
-            const ids = lerIdsSalvos();
-            if (ids.includes(planta.id)) {
-                status.textContent = "Essa planta já está na sua lista.";
-            } else {
-                salvarIds([...ids, planta.id]);
+            if (adicionarPlantaSalva(planta.id)) {
                 status.textContent = "Planta adicionada às Minhas Plantas!";
+            } else {
+                status.textContent = "Essa planta já está na sua lista.";
             }
             marcarComoAdicionada(botaoAdicionar);
         } catch (erro) {

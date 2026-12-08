@@ -41,7 +41,7 @@
 
     <main class="minhas-plantas-pagina">
         <h1>Minhas Plantas</h1>
-        <p class="introducao-colecao">Monte uma lista das plantas que você cultiva e consulte suas fichas.</p>
+        <p class="introducao-colecao">Registre as plantas que você cultiva e veja quando regar e quando esperar a colheita ou a floração.</p>
 
         <section class="adicionar-planta">
             <h2>Adicionar uma planta</h2>
@@ -51,6 +51,10 @@
                     <select id="selecionar-planta" name="planta" required disabled>
                         <option value="">Carregando catálogo...</option>
                     </select>
+                </div>
+                <label for="data-plantio">Data de plantio</label>
+                <div class="adicionar-planta-controles">
+                    <input type="date" id="data-plantio" name="plantadaEm" required>
                     <button class="botao" type="submit" disabled>Adicionar à minha lista</button>
                 </div>
             </form>
@@ -58,7 +62,11 @@
 
         <p id="status-minhas-plantas" role="status" aria-live="polite">Carregando catálogo...</p>
 
-        <div class="placeholder">Calendário de rega</div>
+        <section class="cuidados-hoje" aria-labelledby="titulo-cuidados-hoje">
+            <h2 id="titulo-cuidados-hoje">Cuidados de hoje</h2>
+            <div id="lista-cuidados-hoje"></div>
+            <p class="aviso-colecao">Os intervalos de rega e os prazos de colheita são aproximados. Antes de regar, confira se o solo já secou.</p>
+        </section>
 
         <section class="colecao-plantas" aria-labelledby="titulo-colecao">
             <h2 id="titulo-colecao">Minha coleção</h2>

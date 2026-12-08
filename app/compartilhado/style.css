@@ -624,6 +624,7 @@ main {
     margin-bottom: 1.5rem;
     color: var(--olive-wood);
     font-style: italic;
+    font-size: 12px;
 }
 
 .adicionar-planta {
@@ -640,6 +641,10 @@ main {
     font-weight: bold;
 }
 
+.adicionar-planta-controles + label {
+    margin-top: 1rem;
+}
+
 .adicionar-planta-controles {
     display: flex;
     flex-wrap: wrap;
@@ -647,7 +652,8 @@ main {
     gap: 0.75rem;
 }
 
-.adicionar-planta select {
+.adicionar-planta select,
+.adicionar-planta input[type="date"] {
     flex: 1 1 260px;
     min-width: 0;
     padding: 0.75rem;
@@ -671,15 +677,14 @@ main {
 }
 
 .colecao-plantas .cards-container {
-    grid-template-columns: repeat(auto-fill, 190px);
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
     justify-content: start;
 }
 
 .minha-planta-card {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    height: 280px;
+    align-items: stretch;
     padding: 0.75rem;
 }
 
@@ -724,7 +729,6 @@ main {
 }
 
 .minha-planta-card .botao {
-    margin-top: auto;
     border: 0;
     cursor: pointer;
     padding: 0.5rem 0.75rem;
@@ -735,7 +739,125 @@ main {
     grid-column: 1 / -1;
 }
 
+/* Cuidados de cada planta */
+.cuidados-planta {
+    margin-bottom: 0.75rem;
+    font-size: 0.9rem;
+}
+
+.minhas-plantas-pagina .cuidados-planta p {
+    margin: 0 0 0.4rem;
+    line-height: 1.4;
+}
+
+.cuidado-plantio {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.cuidado-plantio label {
+    font-weight: bold;
+    color: var(--olive-leaf-dark);
+}
+
+.cuidado-plantio input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.3rem 0.4rem;
+    border: 1px solid var(--fern);
+    border-radius: 6px;
+    font-size: 0.85rem;
+}
+
+.cuidado-rega {
+    font-weight: bold;
+}
+
+.cuidado-detalhe {
+    color: var(--olive-wood);
+    font-size: 0.8rem;
+}
+
+.rega-atrasada {
+    color: #9B2C1F;
+}
+
+.rega-hoje {
+    color: #8A5A00;
+}
+
+.rega-em-dia {
+    color: var(--olive-leaf);
+}
+
+.minha-planta-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: auto;
+}
+
+.minha-planta-card .botao-secundario {
+    background-color: white;
+    color: var(--olive-leaf-dark);
+    box-shadow: inset 0 0 0 1px var(--fern);
+}
+
+.minha-planta-card .botao-secundario:hover {
+    background-color: var(--beige);
+}
+
+.botao-rega:disabled {
+    cursor: default;
+    opacity: 0.7;
+}
+
+/* Cuidados de hoje */
+.cuidados-hoje {
+    max-width: 760px;
+    margin: 1.5rem 0;
+}
+
+.lista-cuidados {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 0.75rem;
+}
+
+.lista-cuidados li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.6rem 0.9rem;
+    background-color: white;
+    border-left: 4px solid currentColor;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.lista-cuidados li + li {
+    margin-top: 0.5rem;
+}
+
+.lista-cuidados strong {
+    color: var(--olive-leaf-dark);
+}
+
+.lista-cuidados .botao {
+    border: 0;
+    cursor: pointer;
+    padding: 0.4rem 0.75rem;
+    font-size: 0.85rem;
+}
+
 .adicionar-planta select:focus-visible,
+.adicionar-planta input:focus-visible,
+.cuidado-plantio input:focus-visible,
+.lista-cuidados .botao:focus-visible,
 .minha-planta-card .botao:focus-visible,
 .adicionar-planta .botao:focus-visible {
     outline: 3px solid var(--fern);
