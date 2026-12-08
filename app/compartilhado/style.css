@@ -944,8 +944,43 @@ footer {
     color: var(--beige);
     padding: 1.5rem 2rem;
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem 2rem;
     font-size: 0.9rem;
+}
+
+footer h2 {
+    font-size: 1rem;
+    margin: 0 0 0.5rem;
+}
+
+.links-uteis ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+}
+
+footer a {
+    color: var(--beige);
+    text-underline-offset: 3px;
+}
+
+footer a:hover {
+    text-decoration-thickness: 2px;
+}
+
+footer a:focus-visible {
+    outline: 3px solid var(--beige);
+    outline-offset: 2px;
+}
+
+footer .licenca {
+    margin: 0;
 }
 
 /* urbana.html - Meu espaço */
@@ -1083,5 +1118,11 @@ footer {
 
     .conteudo-espaco {
         grid-template-columns: 1fr;
+    }
+
+    footer {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.5rem 1rem;
     }
 }
