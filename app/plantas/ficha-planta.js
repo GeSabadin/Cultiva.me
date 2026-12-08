@@ -96,7 +96,7 @@ function mostrarFicha(planta) {
     const info = document.createElement("div");
     info.className = "ficha-info";
 
-    const nome = document.createElement("h2");
+    const nome = document.createElement("h1");
     nome.textContent = planta.nomePopular;
     info.append(nome);
 
