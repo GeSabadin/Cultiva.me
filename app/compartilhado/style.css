@@ -712,6 +712,37 @@ main {
     -webkit-line-clamp: 2;
 }
 
+.minhas-plantas-pagina .minha-planta-cabecalho {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.minhas-plantas-pagina .minha-planta-cabecalho h3 {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.minhas-plantas-pagina .minha-planta-tutorial {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.25rem;
+    color: var(--olive-leaf);
+    font-size: 0.8rem;
+    text-decoration: none;
+}
+
+.minhas-plantas-pagina .minha-planta-tutorial:hover {
+    text-decoration: underline;
+}
+
+.minhas-plantas-pagina .minha-planta-tutorial svg {
+    width: 1rem;
+    height: 1rem;
+}
+
 .minha-planta-card h3 a {
     color: var(--olive-leaf-dark);
     text-decoration: none;

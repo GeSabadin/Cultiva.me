@@ -185,7 +185,19 @@ function criarCartao(registro, hoje) {
         linkFicha.href = `../plantas/ficha-planta.html?id=${encodeURIComponent(planta.id)}`;
         linkFicha.textContent = planta.nomePopular;
         titulo.append(linkFicha);
-        cartao.append(titulo);
+
+        const linkTutorial = document.createElement("a");
+
+        linkTutorial.className = "minha-planta-tutorial";
+        linkTutorial.href = `../guia/guia.html?id=${encodeURIComponent(planta.id)}#tutorial-titulo`;
+        linkTutorial.setAttribute("aria-label", `Tutorial de ${planta.nomePopular}`);
+        linkTutorial.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2-2-5-3-9-2v13c4-1 7 0 9 2m0-13c2-2 5-3 9-2v13c-4-1-7 0-9 2m0-13v13"/></svg> Tutorial';
+
+        const cabecalho = document.createElement("div");
+        
+        cabecalho.className = "minha-planta-cabecalho";
+        cabecalho.append(titulo, linkTutorial);
+        cartao.append(cabecalho);
 
         if (planta.nomeCientifico) {
             const nomeCientifico = document.createElement("p");

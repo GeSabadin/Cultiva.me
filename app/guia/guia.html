@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cultiva.me - Guia para começar</title>
     <link rel="stylesheet" href="../compartilhado/style.css">
+    <link rel="stylesheet" href="tutorial.css">
     <link rel="icon" type="image/svg+xml" href="../compartilhado/imgs/logo/favicon.svg">
 </head>
 <body>
@@ -68,12 +69,24 @@
             <p>Acompanhe o crescimento e mudanças nas folhas. Ajuste luz e rega gradualmente, evitando mudanças bruscas sempre que possível.</p>
         </section>
 
-        <div class="placeholder">tutorial passo a passo</div>
+        <section class="tutorial" aria-labelledby="tutorial-titulo">
+            <h2 id="tutorial-titulo">Tutorial de plantio</h2>
+            <label for="tutorial-planta">Escolha uma planta</label>
+            <select id="tutorial-planta" disabled><option>Carregando plantas...</option></select>
+            <p class="tutorial-status" role="status" id="tutorial-status"></p>
+            <div id="tutorial-conteudo"></div>
+        </section>
 
-        <section class="chamada-pagina">
+        <section class="chamada-pagina" id="tutorial-chamada">
             <h2>Encontre sua primeira planta</h2>
             <p>Explore o catálogo e compare as necessidades de cada espécie.</p>
             <a class="botao" href="../plantas/catalogo-plantas.html">Buscar plantas</a>
+        </section>
+
+        <section class="tutorial-colecao" id="tutorial-colecao" aria-labelledby="tutorial-colecao-titulo" hidden>
+            <h2 id="tutorial-colecao-titulo">Minhas plantas</h2>
+            <div class="cards-container tutorial-plantas" id="tutorial-plantas"></div>
+            <p id="tutorial-colecao-status" role="status"></p>
         </section>
     </main>
 
@@ -94,5 +107,6 @@
         </p>
     </footer>
     <script type="module" src="../compartilhado/navegacao.js"></script>
+    <script type="module" src="tutorial.js"></script>
 </body>
 </html>
