@@ -1,4 +1,4 @@
-import { Planta } from "../compartilhado/modelos/planta.js";
+import { carregarPlantas } from "../compartilhado/catalogo.js";
 import { lerPlantasSalvas, salvarPlantas, hojeISO } from "../compartilhado/armazenamento.js";
 import {
     proximaRega,
@@ -15,7 +15,6 @@ const campoDataPlantio = document.getElementById("data-plantio");
 const listaMinhasPlantas = document.getElementById("lista-minhas-plantas");
 const listaCuidadosHoje = document.getElementById("lista-cuidados-hoje");
 const statusMinhasPlantas = document.getElementById("status-minhas-plantas");
-const urlCatalogo = new URL("../../Data/Plantas.json", import.meta.url);
 
 let plantas = [];
 let registros = [];
@@ -316,19 +315,9 @@ function removerPlanta(plantaId) {
 }
 
 function carregarCatalogo() {
-    fetch(urlCatalogo)
-        .then((resposta) => {
-            if (!resposta.ok) {
-                throw new Error(`Falha ao carregar o catálogo: HTTP ${resposta.status}`);
-            }
-            return resposta.json();
-        })
-        .then((dados) => {
-            if (!Array.isArray(dados.plantas)) {
-                throw new Error("O arquivo Plantas.json não contém uma lista de plantas válida.");
-            }
-
-            plantas = dados.plantas.map((planta) => new Planta(planta));
+    carregarPlantas()
+        .then((plantasCarregadas) => {
+            plantas = plantasCarregadas;
             preencherSeletor();
 
             try {

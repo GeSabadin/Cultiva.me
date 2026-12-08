@@ -1,11 +1,8 @@
-import { Planta } from "../compartilhado/modelos/planta.js";
+import { carregarPlantas } from "../compartilhado/catalogo.js";
 
 // Elementos da página que recebem os cartões e as mensagens de estado.
 const containerPlantas = document.getElementById("plantas-container");
 const statusPlantas = document.getElementById("status-plantas");
-
-// Localiza o catálogo a partir do endereço deste arquivo JavaScript.
-const urlCatalogo = new URL("../../Data/Plantas.json", import.meta.url);
 
 // A lista será preenchida depois que o catálogo for carregado.
 let plantas = [];
@@ -71,15 +68,19 @@ function criarCartao(planta) {
     return cartao;
 }
 
-// Exibe os cartões das plantas em destaque na página inicial.
+// GCS - correção por pares: destaque igual sempre anteriormente, agora aleatorio
+function embaralhar(lista) {
+    const copia = [...lista];
+    for (let i = copia.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copia[i], copia[j]] = [copia[j], copia[i]];
+    }
+    return copia;
+}
+
 function mostrarPlantas() {
-    // Seleciona as oito primeiras plantas do catálogo para exibir como destaques.
-    const destaques = plantas.slice(0, 8);
-
-    // Cria um cartão para cada destaque e substitui o conteúdo atual do contêiner.
+    const destaques = embaralhar(plantas).slice(0, 8);
     containerPlantas.replaceChildren(...destaques.map(criarCartao));
-
-    // Limpa a mensagem de carregamento depois que os cartões são exibidos.
     statusPlantas.textContent = "";
 }
 
@@ -89,22 +90,10 @@ if (window.location.protocol === "file:") {
         "Para carregar as plantas, abra a página por um servidor local (por exemplo, Live Server no VS Code), não diretamente como arquivo.";
 } else {
     // Solicita o arquivo JSON ao servidor local.
-    fetch(urlCatalogo)
-        .then((resposta) => {
-            // Converte respostas HTTP malsucedidas em erros para serem tratadas no catch.
-            if (!resposta.ok) {
-                throw new Error(`Falha ao carregar ${urlCatalogo.pathname}: HTTP ${resposta.status}`);
-            }
-            return resposta.json();
-        })
-        .then((dados) => {
-            // Confirma que o JSON contém a lista esperada antes de usá-la.
-            if (!Array.isArray(dados.plantas)) {
-                throw new Error("O arquivo Plantas.json não contém uma lista de plantas válida.");
-            }
-
+    carregarPlantas()
+        .then((lista) => {
             // Guarda as plantas carregadas e atualiza o conteúdo da página.
-            plantas = dados.plantas.map((planta) => new Planta(planta));
+            plantas = lista;
             mostrarPlantas();
         })
         .catch((erro) => {

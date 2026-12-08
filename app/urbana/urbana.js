@@ -1,11 +1,10 @@
-import { Planta } from "../compartilhado/modelos/planta.js";
+import { carregarPlantas } from "../compartilhado/catalogo.js";
 
 const escolha = document.getElementById("escolha-espaco");
 const blocos = document.querySelectorAll(".conteudo-espaco");
 const linkVerTodas = document.getElementById("ver-todas");
 const containerPlantas = document.getElementById("plantas-recomendadas");
 const statusPlantas = document.getElementById("status-recomendadas");
-const urlCatalogo = new URL("../../Data/Plantas.json", import.meta.url);
 const quantidadeRecomendadas = 4;
 
 let plantas = [];
@@ -136,18 +135,9 @@ if (window.location.protocol === "file:") {
         "Para ver as plantas recomendadas, abra a página por um servidor local (por exemplo, Live Server).";
 } else {
     statusPlantas.textContent = "Carregando plantas...";
-    fetch(urlCatalogo)
-        .then((resposta) => {
-            if (!resposta.ok) {
-                throw new Error(`HTTP ${resposta.status}`);
-            }
-            return resposta.json();
-        })
-        .then((dados) => {
-            if (!Array.isArray(dados.plantas)) {
-                throw new Error("O arquivo Plantas.json não contém uma lista de plantas válida.");
-            }
-            plantas = dados.plantas.map((planta) => new Planta(planta));
+    carregarPlantas()
+        .then((lista) => {
+            plantas = lista;
             atualizar();
         })
         .catch((erro) => {

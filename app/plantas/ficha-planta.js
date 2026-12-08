@@ -1,9 +1,8 @@
-import { Planta } from "../compartilhado/modelos/planta.js";
+import { carregarPlantas } from "../compartilhado/catalogo.js";
 import { lerIdsSalvos, adicionarPlantaSalva } from "../compartilhado/armazenamento.js";
 
 const ficha = document.getElementById("ficha");
 const statusFicha = document.getElementById("status-ficha");
-const urlCatalogo = new URL("../../Data/Plantas.json", import.meta.url);
 
 const parametros = new URLSearchParams(window.location.search);
 const idPlanta = parametros.get("id");
@@ -237,20 +236,11 @@ if (window.location.protocol === "file:") {
     statusFicha.textContent =
         "Para carregar a planta, abra a página por um servidor local (por exemplo, Live Server no VS Code), não diretamente como arquivo.";
 } else {
-    fetch(urlCatalogo)
-        .then((resposta) => {
-            if (!resposta.ok) {
-                throw new Error(`Falha ao carregar ${urlCatalogo.pathname}: HTTP ${resposta.status}`);
-            }
-            return resposta.json();
-        })
-        .then((dados) => {
-            if (!Array.isArray(dados.plantas)) {
-                throw new Error("O arquivo Plantas.json não contém uma lista de plantas válida.");
-            }
-            const planta = dados.plantas.find((p) => p.id === idPlanta);
+    carregarPlantas()
+        .then((plantasCarregadas) => {
+            const planta = plantasCarregadas.find((p) => p.id === idPlanta);
             if (planta) {
-                mostrarFicha(new Planta(planta));
+                mostrarFicha(planta);
             } else {
                 mostrarNaoEncontrada();
             }
