@@ -1,4 +1,5 @@
 import { carregarPlantas } from "../compartilhado/catalogo.js";
+import { embaralhar } from "../compartilhado/embaralhar.js";
 
 // Elementos da página que recebem os cartões e as mensagens de estado.
 const containerPlantas = document.getElementById("plantas-container");
@@ -69,15 +70,6 @@ function criarCartao(planta) {
 }
 
 // GCS - correção por pares: destaque igual sempre anteriormente, agora aleatorio
-function embaralhar(lista) {
-    const copia = [...lista];
-    for (let i = copia.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copia[i], copia[j]] = [copia[j], copia[i]];
-    }
-    return copia;
-}
-
 function mostrarPlantas() {
     const destaques = embaralhar(plantas).slice(0, 8);
     containerPlantas.replaceChildren(...destaques.map(criarCartao));

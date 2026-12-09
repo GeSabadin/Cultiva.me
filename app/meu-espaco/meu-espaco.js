@@ -1,4 +1,6 @@
 import { carregarPlantas } from "../compartilhado/catalogo.js";
+import { embaralhar } from "../compartilhado/embaralhar.js";
+
 
 const escolha = document.getElementById("escolha-espaco");
 const blocos = document.querySelectorAll(".conteudo-espaco");
@@ -108,7 +110,7 @@ function mostrarRecomendadas(filtros) {
         return;
     }
 
-    const recomendadas = plantas
+    const recomendadas = embaralhar(plantas)
         .filter((planta) => combina(planta, filtros))
         .slice(0, quantidadeRecomendadas);
 
