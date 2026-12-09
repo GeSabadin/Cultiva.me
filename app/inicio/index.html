@@ -12,7 +12,10 @@
     <header>
         <nav aria-label="Navegação principal">
             <a class="logo" href="index.html"><img src="../compartilhado/imgs/logo/logo.png" alt="Cultiva.me" width="2172" height="724"></a>
-            <ul class="menu">
+            <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="menu" id="menu-principal">
                 <li><a href="index.html" aria-current="page">Início</a></li>
                 <li>
                     <details class="menu-dropdown">
@@ -27,7 +30,7 @@
                     <details class="menu-dropdown">
                         <summary>Cultivar</summary>
                         <ul class="submenu">
-                            <li><a href="../urbana/urbana.html">Meu Espaço</a></li>
+                            <li><a href="../meu-espaco/meu-espaco.html">Meu Espaço</a></li>
                             <li><a href="../minhas-plantas/minhas-plantas.html">Minhas Plantas</a></li>
                         </ul>
                     </details>
@@ -39,7 +42,7 @@
 
     <main>
         <section class="dicas-iniciais">
-            <h2>Dicas e inspiração</h2>
+            <h1>Dicas e inspiração</h1>
             <p class="dicas-intro">Conteúdos rápidos para dar os primeiros passos no cultivo.</p>
             <div class="dicas-grid">
                 <article class="dica-card">
@@ -60,7 +63,7 @@
                         tempo você tem para cuidar. Compare esses fatores com a ficha
                         da planta antes de escolher.
                     </p>
-                    <a class="botao dica-link" href="../plantas/catalogo-plantas.html">Buscar plantas</a>
+                    <a class="botao dica-link" href="../meu-espaco/meu-espaco.html">Buscar plantas</a>
                 </article>
 
                 <article class="dica-card">
@@ -72,7 +75,7 @@
                         <li>Posicione o vaso conforme a necessidade de luz da espécie.</li>
                         <li>Regue conforme a ficha e evite deixar água acumulada no prato.</li>
                     </ol>
-                    <a class="botao dica-link" href="../plantas/catalogo-plantas.html">Consultar fichas de cultivo</a>
+                    <a class="botao dica-link" href="../guia/guia.html">guia</a>
                 </article>
             </div>
         </section>
@@ -138,8 +141,20 @@
     </main>
 
     <footer>
-        <div class="links-uteis">Links úteis</div>
-        <div class="licenca">Licença de uso</div>
+        <nav class="links-uteis" aria-label="Links úteis">
+            <h2>Links úteis</h2>
+            <ul>
+                <li><a href="../sobre/sobre.html">Sobre o projeto</a></li>
+                <li><a href="https://github.com/GeSabadin/Cultiva.me">Código no GitHub</a></li>
+                <li><a href="https://github.com/cwfrazier1/openplantdb">OpenPlantDB</a></li>
+                <li><a href="https://github.com/Luminoid/plantfolio-common-plants">plantfolio</a></li>
+                <li><a href="https://www.inaturalist.org">iNaturalist</a></li>
+            </ul>
+        </nav>
+        <p class="licenca">
+            Conteúdo sob a licença
+            <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br" rel="license">CC BY-NC-SA 4.0</a>.
+        </p>
     </footer>
     <script type="module" src="index.js"></script>
     <script type="module" src="../compartilhado/navegacao.js"></script>

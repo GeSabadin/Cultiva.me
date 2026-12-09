@@ -1,4 +1,4 @@
-import { Planta } from "../compartilhado/modelos/planta.js";
+import { carregarPlantas } from "../compartilhado/catalogo.js";
 
 const campoBusca = document.getElementById("busca");
 const filtros = document.getElementById("filtros-plantas");
@@ -6,7 +6,6 @@ const lista = document.getElementById("lista");
 const mensagem = document.getElementById("mensagem");
 const paginacao = document.getElementById("paginacao");
 const plantasPorPagina = 12;
-const urlCatalogo = new URL("../../Data/Plantas.json", import.meta.url);
 
 let plantas = [];
 let resultados = [];
@@ -242,6 +241,7 @@ function aplicarFiltrosDaUrl() {
             return;
         }
         const opcaoExiste = Array.from(select.options).some((opcao) => opcao.value === valor);
+        
         if (opcaoExiste) {
             select.value = valor;
             aplicados++;
@@ -265,18 +265,9 @@ if (window.location.protocol === "file:") {
     mensagem.textContent =
         "Abra a página por um servidor local para carregar e filtrar o catálogo de plantas.";
 } else {
-    fetch(urlCatalogo)
-        .then((resposta) => {
-            if (!resposta.ok) {
-                throw new Error(`Falha ao carregar o catálogo: HTTP ${resposta.status}`);
-            }
-            return resposta.json();
-        })
-        .then((dados) => {
-            if (!Array.isArray(dados.plantas)) {
-                throw new Error("O arquivo Plantas.json não contém uma lista de plantas válida.");
-            }
-            plantas = dados.plantas.map((planta) => new Planta(planta));
+    carregarPlantas()
+        .then((plantasCarregadas) => {
+            plantas = plantasCarregadas;
             buscar();
         })
         .catch((erro) => {

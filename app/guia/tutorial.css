@@ -1,0 +1,297 @@
+.tutorial {
+    margin-top: 2rem;
+    min-width: 0;
+}
+
+.tutorial label {
+    display: block;
+    margin-bottom: .4rem;
+    font-weight: bold;
+}
+
+.tutorial select {
+    width: 100%;
+    max-width: 28rem;
+    padding: .75rem;
+    font: inherit;
+    color: var(--olive-leaf-dark);
+    background: white;
+    border: 1px solid var(--fern);
+    border-radius: .5rem;
+}
+
+.tutorial .tutorial-status {
+    margin: .75rem 0;
+}
+
+.tutorial-card {
+    width: 100%;
+    height: clamp(24rem, 65vh, 36rem);
+    overflow-y: auto;
+    padding: 2rem;
+    background: white;
+    border-radius: 1rem;
+    box-shadow: 0 4px 18px rgba(58, 74, 34, .12);
+}
+
+.tutorial-cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.tutorial-icone {
+    flex: 0 0 3.5rem;
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: .75rem;
+    background: var(--beige);
+    color: var(--olive-leaf);
+    font-size: 1.7rem;
+}
+
+.tutorial-contador {
+    color: var(--fern);
+    font-size: .75rem;
+    font-weight: bold;
+    letter-spacing: .05em;
+}
+
+.tutorial .tutorial-card h3 {
+    margin: .2rem 0 0;
+    color: var(--olive-leaf-dark);
+}
+
+.tutorial .tutorial-descricao {
+    margin: 1.25rem 0;
+}
+
+.tutorial-grade {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+    margin: 0;
+}
+
+.tutorial-atributo:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+
+.tutorial-atributo {
+    min-width: 0;
+    padding: 1rem;
+    border-radius: .6rem;
+    background: var(--beige);
+    overflow-wrap: anywhere;
+}
+
+.tutorial-atributo dt {
+    font-size: .85rem;
+    color: var(--fern);
+}
+
+.tutorial-atributo dd {
+    margin: .3rem 0 0;
+    color: var(--olive-leaf-dark);
+    font-weight: bold;
+}
+
+.tutorial-dica {
+    margin-top: 1.25rem;
+    padding: 1rem;
+    border-radius: .6rem;
+    background: #f7f2e7;
+}
+
+.tutorial .tutorial-dica h4 {
+    margin: 0 0 .4rem;
+    color: var(--olive-wood);
+}
+
+.tutorial .tutorial-dica p {
+    margin: 0;
+}
+
+.tutorial-progresso {
+    margin-top: 1.5rem;
+}
+
+.tutorial-progresso-legenda {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-weight: bold;
+    color: var(--olive-leaf-dark);
+}
+
+.tutorial-barra {
+    height: .6rem;
+    margin-top: .5rem;
+    border-radius: 1rem;
+    background: var(--beige);
+    overflow: hidden;
+}
+
+.tutorial-barra-preenchimento {
+    height: 100%;
+    background: var(--olive-leaf);
+    border-radius: inherit;
+    transition: width .35s ease;
+}
+
+.tutorial-indicadores {
+    display: flex;
+    justify-content: space-between;
+    gap: .5rem;
+    padding: 0;
+    margin: 1.25rem 0;
+    list-style: none;
+}
+
+.tutorial-indicador {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .4rem;
+    text-align: center;
+    font-size: .8rem;
+    color: var(--olive-wood);
+    overflow-wrap: anywhere;
+}
+
+.tutorial-numero {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--fern);
+    border-radius: 50%;
+    background: white;
+    color: var(--fern);
+    font-weight: bold;
+}
+
+.tutorial-indicador.atual .tutorial-numero {
+    background: var(--olive-leaf);
+    color: white;
+}
+
+.tutorial-indicador.atual .tutorial-nome {
+    color: var(--olive-leaf-dark);
+    font-weight: bold;
+}
+
+.tutorial-indicador.concluida .tutorial-numero {
+    background: var(--beige);
+    color: var(--olive-leaf-dark);
+}
+
+.tutorial-acoes {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.tutorial-acoes button {
+    padding: .75rem 1.2rem;
+    border: 1px solid var(--olive-leaf);
+    border-radius: .5rem;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.tutorial-anterior {
+    color: var(--olive-leaf-dark);
+    background: white;
+}
+
+.tutorial-proxima {
+    color: white;
+    background: var(--olive-leaf);
+}
+
+.tutorial-acoes button:disabled {
+    opacity: .5;
+    cursor: default;
+}
+
+.tutorial :focus-visible {
+    outline: 3px solid var(--sun);
+    outline-offset: 2px;
+}
+
+.tutorial-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.tutorial-icone svg {
+    width: 24px;
+    height: 24px;
+    display: block;
+}
+
+@media (max-width: 480px) {
+    .tutorial-card {
+        padding: 1rem;
+    }
+    .tutorial-grade {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .tutorial-indicadores {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        row-gap: 1rem;
+    }
+    .tutorial-acoes {
+        flex-wrap: wrap;
+    }
+    .tutorial-acoes button {
+        flex: 1 1 7rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tutorial-barra-preenchimento {
+        transition: none;
+    }
+}
+
+.tutorial-plantas {
+    grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr));
+}
+
+.tutorial-planta-item {
+    min-width: 0;
+}
+
+.tutorial-planta-item .credito-imagem {
+    display: block;
+    margin: 0.5rem 0;
+    overflow: visible;
+    font-size: 0.75rem;
+    line-height: normal;
+}
+
+.chamada-pagina[hidden],
+.tutorial-colecao[hidden] {
+    display: none;
+}
+
+.tutorial-planta-acoes {
+    flex-wrap: nowrap;
+}
+
+.tutorial-planta-acoes .botao {
+    flex: 1 1 0;
+    min-width: 0;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
