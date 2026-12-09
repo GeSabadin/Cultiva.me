@@ -562,6 +562,121 @@ main {
     margin-left: 1.5rem;
 }
 
+.sobre p,
+.sobre li {
+    line-height: 1.6;
+}
+
+.sobre section {
+    max-width: 900px;
+}
+
+.sobre-introducao {
+    max-width: 760px;
+    font-size: 1.1rem;
+}
+
+.sobre a {
+    color: var(--olive-leaf-dark);
+}
+
+.sobre .sobre-recursos {
+    margin: 0.5rem 0 1rem;
+}
+
+.sobre-recursos .card {
+    padding-bottom: 0.25rem;
+}
+
+/* Números do catálogo: número grande em cima, descrição embaixo */
+.sobre-numeros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 0;
+}
+
+.sobre-numeros div {
+    display: flex;
+    flex-direction: column-reverse;
+    flex: 1 1 150px;
+    padding: 0.75rem 1rem;
+    background-color: var(--beige);
+    border: 1px solid var(--fern);
+    border-radius: 8px;
+}
+
+.sobre-numeros dd {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--olive-leaf-dark);
+}
+
+.sobre-numeros dt {
+    font-size: 0.85rem;
+}
+
+/* Ícone do LinkedIn ao lado do nome na lista da equipe */
+.icone-svg-defs {
+    display: none;
+}
+
+.link-linkedin {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 0.35rem;
+    vertical-align: middle;
+    border-radius: 3px;
+}
+
+.link-linkedin svg {
+    width: 1.1em;
+    height: 1.1em;
+}
+
+.link-linkedin:hover,
+.link-linkedin:focus-visible {
+    color: var(--olive-wood);
+}
+
+.tabela-rolagem {
+    overflow-x: auto;
+    margin: 0.75rem 0;
+}
+
+.tabela-fontes {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    background-color: white;
+    text-align: left;
+}
+
+.tabela-fontes caption {
+    padding-bottom: 0.5rem;
+    text-align: left;
+    font-style: italic;
+    color: var(--olive-wood);
+}
+
+.tabela-fontes th,
+.tabela-fontes td {
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--fern);
+    vertical-align: top;
+    line-height: 1.4;
+}
+
+.tabela-fontes thead th {
+    background-color: var(--olive-leaf);
+    color: white;
+}
+
+.tabela-fontes tbody th {
+    white-space: nowrap;
+}
+
 .pagina-informativa {
     display: block;
 }
